@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Content .\\\\versao-a\\\\run-a.log | Select-String 'inscritos|Rodada|PERMANECO|DESISTO|LEILAO|Vencedor|VENCI' | ForEach-Object { $_.Line -replace '[^\\\\x20-\\\\x7E\\\\t]','' })"
+    ]
+  }
+}

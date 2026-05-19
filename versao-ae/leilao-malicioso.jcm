@@ -1,0 +1,27 @@
+/*
+   Versão AE — cenário de ROBUSTEZ.
+
+   Dois licitantes honestos e um malicioso que tenta voltar após
+   desistir. Espera-se: o ambiente bloqueia a trapaça e o leilão
+   termina normalmente com o licitante honesto de maior reserva.
+
+   Rode com:  ./gradlew runMalicioso
+*/
+
+mas leilao {
+
+    agent leiloeiro : leiloeiro.asl {
+        beliefs: precoInicial(100), incremento(20), duracaoRodada(2000), produto(bicicleta_de_corrida), qtdLicitantes(3)
+    }
+
+    agent licitante1 : licitante.asl {
+        beliefs: precoReserva(200)
+    }
+    agent licitante2 : licitante.asl {
+        beliefs: precoReserva(150)
+    }
+    agent malicioso : licitante_malicioso.asl {
+        beliefs: precoReserva(999)
+    }
+
+}

@@ -1,0 +1,25 @@
+/*
+   Versão A — Leilão Japonês (apenas agentes Jason)
+
+   Toda a lógica do leilão (tempo, gestão de rodadas, controle de quem
+   está dentro/fora, decisão do vencedor) vive nos planos dos agentes e
+   na troca de mensagens KQML. NÃO há artefato CArtAgO.
+
+   - 1 leiloeiro: marca o tempo das rodadas e arbitra o resultado.
+   - 3 licitantes: cada um decide privadamente se permanece ou desiste.
+
+   O preço de reserva é PRIVADO: cada licitante o calcula sozinho a partir
+   do próprio nome (ver licitante.asl) e nunca o revela em mensagem alguma.
+*/
+
+MAS leilao {
+
+    infrastructure: Centralised
+
+    agents:
+        leiloeiro;
+        licitante #3;          // gera licitante1, licitante2, licitante3
+
+    aslSourcePath:
+        "src/agt";
+}

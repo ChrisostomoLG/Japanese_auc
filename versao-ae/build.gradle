@@ -1,0 +1,58 @@
+// Build da Versão AE — Leilão Japonês com agentes Jason + ambiente CArtAgO.
+// O artefato env.QuadroLeilaoJapones (src/java/env) media o leilão.
+
+defaultTasks 'run'
+
+apply plugin: 'java'
+apply from: '.jcm-deps.gradle'
+
+version '1.0'
+group   'br.ufsc.posautomacao.jacamo'
+
+repositories {
+    mavenCentral()
+    maven { url "https://raw.githubusercontent.com/jacamo-lang/mvn-repo/master" }
+    maven { url "https://repo.gradle.org/gradle/libs-releases" }
+}
+
+dependencies {
+    implementation('org.jacamo:jacamo:1.3.0')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src/java'      // código Java do artefato (pacote env)
+            srcDir 'src/agt'       // .asl no classpath
+            srcDir 'src/org'
+        }
+        resources {
+            srcDir 'src/resources'
+        }
+    }
+}
+
+task run (type: JavaExec, dependsOn: 'classes') {
+    group       'JaCaMo'
+    description 'Executa a Versão AE (Jason + CArtAgO) a partir de leilao.jcm'
+    doFirst { mkdir 'log' }
+    mainClass = 'jacamo.infra.JaCaMoLauncher'
+    args 'leilao.jcm'
+    classpath sourceSets.main.runtimeClasspath
+}
+
+// Execução do cenário com licitante malicioso (robustez da Versão AE)
+task runMalicioso (type: JavaExec, dependsOn: 'classes') {
+    group       'JaCaMo'
+    description 'Executa o cenário com um licitante malicioso'
+    doFirst { mkdir 'log' }
+    mainClass = 'jacamo.infra.JaCaMoLauncher'
+    args 'leilao-malicioso.jcm'
+    classpath sourceSets.main.runtimeClasspath
+}
+
+clean {
+    delete 'bin'
+    delete 'build'
+    delete 'log'
+}

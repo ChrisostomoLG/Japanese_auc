@@ -1,0 +1,66 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :runMalicioso
+
+
+*** The jason.jar from classpath is different than jason.jar from configuration, consider to delete the configuration (file ~/.jason/user.properties) or 'unset JASON_HOME'.
+Classpath is
+   C:\Users\Dev\.gradle\caches\modules-2\files-2.1\io.github.jason-lang\jason-interpreter\3.3.0\3c0fae64839e6566abeb9ed42ab63255e570f972\jason-interpreter-3.3.0.jar
+Config    is
+   /C:/Users/Dev/.gradle/caches/modules-2/files-2.1/io.github.jason-lang/jason-interpreter/3.3.0/3c0fae64839e6566abeb9ed42ab63255e570f972/jason-interpreter-3.3.0.jar
+
+
+Using the jason.jar from classpath
+
+Runtime Services (RTS) is running at 192.168.0.146:59277
+Agent mind inspector is running at http://192.168.0.146:3272
+CArtAgO Http Server running on http://192.168.0.146:3273
+[quadroLeilao] Quadro do leilao criado. Produto: bicicleta_de_corrida | preco inicial R$ 100 | incremento R$ 20 | rodada de 2000 ms
+[quadroLeilao] Licitante inscrito: licitante1 (ativos=1)
+[quadroLeilao] Licitante inscrito: licitante2 (ativos=2)
+[quadroLeilao] Licitante inscrito: malicioso (ativos=3)
+[quadroLeilao] LEILAO INICIADO com 3 licitantes. Preco inicial R$ 100
+[quadroLeilao] permanecer() de licitante1 na rodada 1
+[quadroLeilao] permanecer() de licitante2 na rodada 1
+[quadroLeilao] desistir() de malicioso na rodada 1
+[quadroLeilao] Fim da rodada 1 | preco R$ 100 | permaneceram [licitante1, licitante2]
+[quadroLeilao] Sobe para R$ 120 � abre rodada 2 com [licitante1, licitante2]
+[quadroLeilao] permanecer() de licitante1 na rodada 2
+[quadroLeilao] permanecer() de licitante2 na rodada 2
+[quadroLeilao] Fim da rodada 2 | preco R$ 120 | permaneceram [licitante1, licitante2]
+[quadroLeilao] Sobe para R$ 140 � abre rodada 3 com [licitante1, licitante2]
+[quadroLeilao] permanecer() de licitante1 na rodada 3
+[quadroLeilao] permanecer() de licitante2 na rodada 3
+[quadroLeilao] Fim da rodada 3 | preco R$ 140 | permaneceram [licitante1, licitante2]
+[quadroLeilao] Sobe para R$ 160 � abre rodada 4 com [licitante1, licitante2]
+[quadroLeilao] desistir() de licitante2 na rodada 4
+[quadroLeilao] permanecer() de licitante1 na rodada 4
+[quadroLeilao] Fim da rodada 4 | preco R$ 160 | permaneceram [licitante1]
+[quadroLeilao] ====================================================
+[quadroLeilao] LEILAO ENCERRADO. Vencedor: licitante1 paga R$ 160 (rodada 4)
+[quadroLeilao] ====================================================
+[leiloeiro] Criando o quadro do leilao para 'bicicleta_de_corrida'.
+[leiloeiro] Quadro criado. Janela de inscricoes (2s)...
+[licitante1] licitante1 inscrito no leilao (reserva privada).
+[malicioso] malicioso inscrito (e mal-intencionado).
+[licitante2] licitante2 inscrito no leilao (reserva privada).
+[leiloeiro] Inscricoes encerradas. Dando a partida no leilao.
+[licitante1] licitante1: PERMANECO (preco R$ 100)
+[licitante2] licitante2: PERMANECO (preco R$ 100)
+[malicioso] malicioso: vou DESISTIR e depois tentar voltar (trapa�a).
+[malicioso] malicioso: chamando permanecer() APOS ter desistido...
+[malicioso] malicioso: BLOQUEADO pelo ambiente � desistencia e irrevogavel. [OK]
+[licitante1] licitante1: PERMANECO (preco R$ 120)
+[licitante2] licitante2: PERMANECO (preco R$ 120)
+[licitante1] licitante1: PERMANECO (preco R$ 140)
+[licitante2] licitante2: PERMANECO (preco R$ 140)
+[licitante2] licitante2: DESISTO (preco R$ 160 acima da reserva)
+[licitante1] licitante1: PERMANECO (preco R$ 160)
+[leiloeiro] ????????????????????????????????????????????
+[licitante1] >>> licitante1 VENCI o leilao pagando R$ 160 <<<
+[leiloeiro] LEILAO ENCERRADO. Vencedor: licitante1 paga R$ 160
+[leiloeiro] ????????????????????????????????????????????

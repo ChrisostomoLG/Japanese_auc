@@ -1,0 +1,29 @@
+/*
+   Versão AE — projeto JaCaMo (Jason + CArtAgO).
+
+   O leiloeiro cria o artefato env.QuadroLeilaoJapones; o artefato media
+   todo o leilão (tempo, rodadas, regras, vencedor). Os licitantes fazem
+   focus no artefato e reagem à propriedade observável precoAtual.
+
+   O preço de reserva é PRIVADO de verdade: cada licitante recebe o seu
+   como crença inicial — nenhum outro agente nem o leiloeiro o conhecem.
+   (produto é um átomo: o .jcm não aceita string entre aspas em crença)
+*/
+
+mas leilao {
+
+    agent leiloeiro : leiloeiro.asl {
+        beliefs: precoInicial(100), incremento(20), duracaoRodada(2000), produto(bicicleta_de_corrida), qtdLicitantes(3)
+    }
+
+    agent licitante1 : licitante.asl {
+        beliefs: precoReserva(130)
+    }
+    agent licitante2 : licitante.asl {
+        beliefs: precoReserva(160)
+    }
+    agent licitante3 : licitante.asl {
+        beliefs: precoReserva(200)
+    }
+
+}

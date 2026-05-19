@@ -1,0 +1,55 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :run
+
+
+*** The jason.jar from classpath is different than jason.jar from configuration, consider to delete the configuration (file ~/.jason/user.properties) or 'unset JASON_HOME'.
+Classpath is
+   C:\Users\Dev\.gradle\caches\modules-2\files-2.1\io.github.jason-lang\jason-interpreter\3.3.0\3c0fae64839e6566abeb9ed42ab63255e570f972\jason-interpreter-3.3.0.jar
+Config    is
+   /C:/Users/Dev/.gradle/caches/modules-2/files-2.1/io.github.jason-lang/jason-interpreter/3.3.0/3c0fae64839e6566abeb9ed42ab63255e570f972/jason-interpreter-3.3.0.jar
+
+
+Using the jason.jar from classpath
+
+Runtime Services (RTS) is running at 192.168.0.146:52155
+Agent mind inspector is running at http://192.168.0.146:3272
+CArtAgO Http Server running on http://192.168.0.146:3273
+[licitante1] licitante1 entrou no leilao (reserva privada definida).
+[leiloeiro] Leiloeiro iniciando. Produto em leil�o: bicicleta de corrida usada
+[licitante2] licitante2 entrou no leilao (reserva privada definida).
+[leiloeiro] Aguardando inscri��es dos licitantes (1500 ms)...
+[licitante3] licitante3 entrou no leilao (reserva privada definida).
+[leiloeiro] 3 licitantes inscritos: [licitante1,licitante2,licitante3]
+[leiloeiro] ???? Rodada 1 | pre�o: R$ 100 | em jogo (3): [licitante1,licitante2,licitante3]
+[licitante1] licitante1: PERMANECO na rodada 1 (preco R$ 100)
+[licitante2] licitante2: PERMANECO na rodada 1 (preco R$ 100)
+[licitante3] licitante3: PERMANECO na rodada 1 (preco R$ 100)
+[leiloeiro] Rodada 1: permaneceram [licitante1,licitante2,licitante3] | desistiram (ou em sil�ncio) []
+[leiloeiro] ???? Rodada 2 | pre�o: R$ 120 | em jogo (3): [licitante1,licitante2,licitante3]
+[licitante1] licitante1: PERMANECO na rodada 2 (preco R$ 120)
+[licitante2] licitante2: PERMANECO na rodada 2 (preco R$ 120)
+[licitante3] licitante3: PERMANECO na rodada 2 (preco R$ 120)
+[leiloeiro] Rodada 2: permaneceram [licitante1,licitante2,licitante3] | desistiram (ou em sil�ncio) []
+[leiloeiro] ???? Rodada 3 | pre�o: R$ 140 | em jogo (3): [licitante1,licitante2,licitante3]
+[licitante2] licitante2: PERMANECO na rodada 3 (preco R$ 140)
+[licitante1] licitante1: DESISTO na rodada 3 (preco R$ 140 acima da minha reserva)
+[licitante3] licitante3: PERMANECO na rodada 3 (preco R$ 140)
+[leiloeiro] Rodada 3: permaneceram [licitante2,licitante3] | desistiram (ou em sil�ncio) [licitante1]
+[leiloeiro] ???? Rodada 4 | pre�o: R$ 160 | em jogo (2): [licitante2,licitante3]
+[licitante2] licitante2: PERMANECO na rodada 4 (preco R$ 160)
+[licitante3] licitante3: PERMANECO na rodada 4 (preco R$ 160)
+[leiloeiro] Rodada 4: permaneceram [licitante2,licitante3] | desistiram (ou em sil�ncio) []
+[leiloeiro] ???? Rodada 5 | pre�o: R$ 180 | em jogo (2): [licitante2,licitante3]
+[licitante2] licitante2: DESISTO na rodada 5 (preco R$ 180 acima da minha reserva)
+[licitante3] licitante3: PERMANECO na rodada 5 (preco R$ 180)
+[leiloeiro] Rodada 5: permaneceram [licitante3] | desistiram (ou em sil�ncio) [licitante2]
+[leiloeiro] ????????????????????????????????????????????
+[leiloeiro] LEILAO ENCERRADO na rodada 5.
+[leiloeiro] Vencedor: licitante3 � paga R$ 180
+[leiloeiro] ????????????????????????????????????????????
+[licitante3] >>> licitante3 VENCI o leilao pagando R$ 180 <<<

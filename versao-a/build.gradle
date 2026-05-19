@@ -1,0 +1,54 @@
+// Build da Versão A — Leilão Japonês APENAS com agentes Jason.
+// Não há artefato CArtAgO: toda a coordenação é por troca de mensagens KQML.
+//
+// O .jcm usado aqui declara somente agentes (nenhum workspace/artefato),
+// portanto continua sendo "agentes puros". O lançador do JaCaMo embute o
+// mesmo runtime Jason e nos dá saída de console capturável (logging.properties).
+// O arquivo leilao.mas2j documenta a configuração Jason equivalente para
+// quem tiver o CLI 'jason' instalado (ver README).
+
+defaultTasks 'run'
+
+apply plugin: 'java'
+apply from: '.jcm-deps.gradle'
+
+version '1.0'
+group   'br.ufsc.posautomacao.masj'
+
+repositories {
+    mavenCentral()
+    maven { url "https://raw.githubusercontent.com/jacamo-lang/mvn-repo/master" }
+    maven { url "https://repo.gradle.org/gradle/libs-releases" }
+}
+
+dependencies {
+    implementation('org.jacamo:jacamo:1.3.0')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src/env'
+            srcDir 'src/agt'
+            srcDir 'src/org'
+        }
+        resources {
+            srcDir 'src/resources'
+        }
+    }
+}
+
+task run (type: JavaExec, dependsOn: 'classes') {
+    group       'JaCaMo'
+    description 'Executa a Versão A (agentes Jason puros)'
+    doFirst { mkdir 'log' }
+    mainClass = 'jacamo.infra.JaCaMoLauncher'
+    args 'leilao.jcm'
+    classpath sourceSets.main.runtimeClasspath
+}
+
+clean {
+    delete 'bin'
+    delete 'build'
+    delete 'log'
+}

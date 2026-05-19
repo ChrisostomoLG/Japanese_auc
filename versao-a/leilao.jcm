@@ -1,0 +1,21 @@
+/*
+   Versão A — projeto JaCaMo SEM ambiente/artefato.
+
+   Declara apenas os agentes: o leilão é coordenado 100% por mensagens
+   KQML entre eles (ver leiloeiro.asl / licitante.asl). É o mesmo MAS
+   descrito em leilao.mas2j; este .jcm existe só para rodar com o
+   lançador do JaCaMo (saída de console capturável).
+
+   O preço de reserva continua PRIVADO: cada licitante o deriva do
+   próprio nome dentro de licitante.asl e nunca o comunica.
+*/
+
+mas leilao {
+
+    agent leiloeiro : leiloeiro.asl
+
+    agent licitante1 : licitante.asl
+    agent licitante2 : licitante.asl
+    agent licitante3 : licitante.asl
+
+}
